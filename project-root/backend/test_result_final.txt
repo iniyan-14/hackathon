@@ -1,0 +1,6 @@
+﻿[O(n) - Single Loop] Expected: O(n) | Returned: O(n) (Iterative)
+[O(n^2) - Nested Loop] Expected: O(n^2) | Returned: O(n^2) (Brute Force)
+[O(n^3) - Triple Nested] Expected: O(n^3) | Returned: O(n^3) (Brute Force)
+[O(1) - Constant] Expected: O(1) | Returned: O(1) (Constant)
+[O(2^n) - Recursion] Expected: O(2^n) | Returned: O(2^n) (Recursion)
+[O(n) - DP/Memo] Expected: O(n) | Returned: O(n) (Dynamic Programming)
