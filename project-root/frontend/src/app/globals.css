@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neon-blue: 59, 130, 246;
+  --neon-purple: 168, 85, 247;
+}
+
+body {
+  @apply bg-gradient-to-br from-black via-purple-950 to-blue-950 min-h-screen text-white antialiased selection:bg-blue-500/30;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
+  }
+
+  .neon-text {
+    text-shadow: 0 0 10px rgba(var(--neon-blue), 0.5),
+                 0 0 20px rgba(var(--neon-blue), 0.3);
+  }
+
+  .glow-border {
+    @apply border border-white/10 shadow-[0_0_30px_rgba(59,130,246,0.15)];
+  }
+
+  .gradient-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
+
+/* Neural Diff UI Overrides */
+.custom-diff-viewer .diff-row:hover {
+  background-color: rgba(59, 130, 246, 0.05) !important;
+}
+
+.custom-diff-viewer .diff-code-edit-added {
+  @apply bg-green-500/10 text-green-400 !important;
+}
+
+.custom-diff-viewer .diff-code-edit-removed {
+  @apply bg-red-500/10 text-red-400 !important;
+}
+
+.monaco-editor, .monaco-editor .margin, .monaco-editor-background {
+  background: transparent !important;
+}
